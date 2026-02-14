@@ -11,14 +11,11 @@ export default async function ResultPage({
 }): Promise<JSX.Element> {
   if (!searchParams.session_id)
     throw new Error("Please provide a valid session_id (`cs_test_...`)");
-
   const checkoutSession: Stripe.Checkout.Session =
     await stripe.checkout.sessions.retrieve(searchParams.session_id, {
       expand: ["line_items", "payment_intent"],
     });
-
   const paymentIntent = checkoutSession.payment_intent as Stripe.PaymentIntent;
-
   return (
     <>
       <h2>Status: {paymentIntent.status}</h2>

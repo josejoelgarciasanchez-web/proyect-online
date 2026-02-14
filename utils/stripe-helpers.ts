@@ -9,7 +9,6 @@ export function formatAmountForDisplay(
   });
   return numberFormat.format(amount);
 }
-
 export function formatAmountForStripe(
   amount: number,
   currency: string,

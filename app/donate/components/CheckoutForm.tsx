@@ -1,12 +1,9 @@
 "use client";
 
 import type Stripe from "stripe";
-
 import React, { JSX, useState } from "react";
-
 import CustomDonationInput from "@/app/donate/components/CustomDonationInput";
 import StripeTestCards from "@/app/donate/components/StripeTestCards";
-
 import { formatAmountForDisplay } from "@/utils/stripe-helpers";
 import * as config from "@/config";
 import { createCheckoutSession } from "@/app/actions/stripe";
@@ -26,7 +23,6 @@ export default function CheckoutForm(props: CheckoutFormProps): JSX.Element {
     customDonation: Math.round(config.MAX_AMOUNT / config.AMOUNT_STEP),
   });
   const [clientSecret, setClientSecret] = useState<string | null>(null);
-
   const handleInputChange: React.ChangeEventHandler<HTMLInputElement> = (
     e,
   ): void =>
@@ -34,18 +30,14 @@ export default function CheckoutForm(props: CheckoutFormProps): JSX.Element {
       ...input,
       [e.currentTarget.name]: e.currentTarget.value,
     });
-
   const formAction = async (data: FormData): Promise<void> => {
     const uiMode = data.get(
       "uiMode",
     ) as Stripe.Checkout.SessionCreateParams.UiMode;
     const { client_secret, url } = await createCheckoutSession(data);
-
     if (uiMode === "embedded") return setClientSecret(client_secret);
-
     window.location.assign(url as string);
   };
-
   return (
     <>
       <form action={formAction}>

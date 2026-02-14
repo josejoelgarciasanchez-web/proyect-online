@@ -1,9 +1,7 @@
 "use server";
 
 import type { Stripe } from "stripe";
-
 import { headers } from "next/headers";
-
 import { CURRENCY } from "@/config";
 import { formatAmountForStripe } from "@/utils/stripe-helpers";
 import { stripe } from "@/lib/stripe";
@@ -14,9 +12,7 @@ export async function createCheckoutSession(
   const ui_mode = data.get(
     "uiMode",
   ) as Stripe.Checkout.SessionCreateParams.UiMode;
-
   const origin: string =(await headers()).get("origin") as string;
-
   const checkoutSession: Stripe.Checkout.Session =
     await stripe.checkout.sessions.create({
       mode: "payment",
@@ -45,7 +41,6 @@ export async function createCheckoutSession(
       }),
       ui_mode,
     });
-
   return {
     client_secret: checkoutSession.client_secret,
     url: checkoutSession.url,
@@ -64,6 +59,5 @@ export async function createPaymentIntent(
       automatic_payment_methods: { enabled: true },
       currency: CURRENCY,
     });
-
   return { client_secret: paymentIntent.client_secret as string };
 }

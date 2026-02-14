@@ -1,12 +1,9 @@
 import type { Stripe } from "stripe";
-
 import { NextResponse } from "next/server";
-
 import { stripe } from "@/lib/stripe";
 
 export async function POST(req: Request) {
   let event: Stripe.Event;
-
   try {
     event = stripe.webhooks.constructEvent(
       await (await req.blob()).text(),
@@ -23,19 +20,15 @@ export async function POST(req: Request) {
       { status: 400 },
     );
   }
-
   // Successfully constructed event.
   console.log("✅ Success:", event.id);
-
   const permittedEvents: string[] = [
     "checkout.session.completed",
     "payment_intent.succeeded",
     "payment_intent.payment_failed",
   ];
-
   if (permittedEvents.includes(event.type)) {
     let data;
-
     try {
       switch (event.type) {
         case "checkout.session.completed":

@@ -1,13 +1,10 @@
 import type { Metadata } from "next";
-
 import Link from "next/link";
-
 import "../../styles.css";
 
 interface LayoutProps {
   children: React.ReactNode;
 }
-
 export const metadata: Metadata = {
   title: {
     default: "TypeScript Next.js Stripe Example",
@@ -26,7 +23,6 @@ export const metadata: Metadata = {
     title: "TypeScript Next.js Stripe Example",
   },
 };
-
 export default function DonateLayout({ children }: LayoutProps) {
   return (
     <>
@@ -43,7 +39,6 @@ export default function DonateLayout({ children }: LayoutProps) {
             </h1>
           </div>
         </header>
-
         {children}
       </div>
 

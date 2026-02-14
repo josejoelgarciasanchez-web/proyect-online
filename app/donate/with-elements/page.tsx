@@ -1,12 +1,10 @@
 import type { Metadata } from "next";
-
 import ElementsForm from "@/app/donate/components/ElementsForm";
 import { JSX } from "react";
 
 export const metadata: Metadata = {
   title: "Donate with Elements",
 };
-
 export default function PaymentElementPage({
   searchParams,
 }: {

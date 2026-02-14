@@ -1,12 +1,10 @@
 import type { Metadata } from "next";
-
 import Link from "next/link";
 import { JSX } from "react";
 
 export const metadata: Metadata = {
   title: "Home | Next.js + TypeScript Example",
 };
-
 export default function IndexPage(): JSX.Element {
   return (
     <ul className="card-list">

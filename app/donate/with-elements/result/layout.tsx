@@ -4,7 +4,6 @@ import { JSX } from "react";
 export const metadata: Metadata = {
   title: "Payment Intent Result",
 };
-
 export default function ResultLayout({
   children,
 }: {
